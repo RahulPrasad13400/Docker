@@ -3,7 +3,8 @@ services:
   redis-server:
     image: 'redis'
   node-app:
-    build: .
-    ports:
+    restart : always    # Restart the container if it stops
+    build: .  # Build the image from the Dockerfile in the current directory
+    ports:    # Map port 8081 of the container to port 8081 on the host
       - "8081:8081"
 
